@@ -1,0 +1,244 @@
+/* CekIzin & SimulasiPajak UMKM — Custom Styles */
+
+:root {
+  --emerald-brand: #10B981;
+  --emerald-primary: #047857;
+  --lime-accent: #BEF264;
+  --forest-midnight: #0B1F1C;
+  --warm-cream: #F7F8F5;
+  --outline-soft: #E2E8E0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--warm-cream);
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--warm-cream);
+}
+
+/* Soft ambient mesh gradient backdrop */
+.mesh-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 10% -5%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 92% 8%, rgba(190, 242, 100, 0.18), transparent 58%),
+    radial-gradient(ellipse 45% 40% at 85% 92%, rgba(16, 185, 129, 0.10), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 8% 85%, rgba(4, 120, 87, 0.08), transparent 58%),
+    var(--warm-cream);
+}
+
+/* Floating glass header */
+.glass-header {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px -14px rgba(11, 31, 28, 0.12);
+}
+
+/* Material symbols safety */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* View transition */
+.view-enter {
+  animation: viewFadeUp 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes viewFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalScaleIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Fintech Range Slider (Light & Dark variants) */
+input[type="range"].fintech-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #10B981 0%,
+    #10B981 var(--slider-pct, 30%),
+    #E2E8E0 var(--slider-pct, 30%),
+    #E2E8E0 100%
+  );
+}
+
+input[type="range"].fintech-slider-dark {
+  background: linear-gradient(
+    to right,
+    #BEF264 0%,
+    #10B981 var(--slider-pct, 30%),
+    #1E3F39 var(--slider-pct, 30%),
+    #1E3F39 100%
+  );
+}
+
+input[type="range"].fintech-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #BEF264;
+  border: 3px solid #0B1F1C;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="range"].fintech-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.32);
+}
+
+input[type="range"].fintech-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #BEF264;
+  border: 3px solid #0B1F1C;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="range"].fintech-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.45);
+}
+
+/* Progress ring SVG smooth animation */
+.progress-ring-circle {
+  transition: stroke-dashoffset 320ms cubic-bezier(0.2, 0, 0, 1), stroke 220ms ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Donut slice smooth transition */
+.donut-segment {
+  transition: stroke-dasharray 320ms cubic-bezier(0.2, 0, 0, 1), stroke-dashoffset 320ms cubic-bezier(0.2, 0, 0, 1), stroke-width 150ms ease, opacity 150ms ease;
+}
+
+/* Custom FAQ details summary marker removal */
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Subtle dot pattern for dark hero card */
+.dark-mesh-card {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(190, 242, 100, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.22), transparent 45%),
+    #0B1F1C;
+}
+
+/* Bento subtle grid lines inside map preview */
+.map-grid-bg {
+  background-color: #EFF2EC;
+  background-image:
+    linear-gradient(to right, rgba(4, 120, 87, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 120, 87, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Pulse marker */
+@keyframes softPing {
+  0% { transform: scale(1); opacity: 0.7; }
+  75%, 100% { transform: scale(2.1); opacity: 0; }
+}
+.ping-ring {
+  animation: softPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Receipt perforation divider */
+.receipt-divider {
+  border-top: 2px dashed #CBD5E1;
+}
+
+/* Tabular figures helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for desktop polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EFF2EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Print Styles for QRIS E-Receipt */
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .mesh-backdrop,
+  .no-print {
+    display: none !important;
+  }
+  #app-view {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #printable-receipt {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+    break-inside: avoid;
+  }
+}
